@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Айгуль · C'è, ci sono, c'era, c'erano · Homework</title>
+<style>
+:root{--bg:#f4f2ec;--paper:#fffefa;--ink:#283630;--muted:#607067;--forest:#315348;--line:#dbded4;--sage:#e4ede3;--sand:#f5e9d8;--rust:#a56f50;--success:#276b49;--error:#ac5146}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 system-ui,-apple-system,"Segoe UI",sans-serif}button,input,textarea{font:inherit}
+header{background:#2b443c;color:#fff;position:relative;overflow:hidden}header:after{content:"";position:absolute;top:-150px;right:-110px;width:540px;height:540px;border-radius:50%;border:92px solid rgba(246,236,206,.08);pointer-events:none}
+.hero{max-width:980px;margin:auto;padding:43px 20px 46px;position:relative;z-index:1}.eyebrow{font-size:.77rem;letter-spacing:.15em;font-weight:800;text-transform:uppercase;color:#d4dfd1}h1{font:700 clamp(2.5rem,6.4vw,4.7rem)/1.07 Georgia,serif;letter-spacing:-.03em;margin:12px 0 14px}header p{max-width:720px;color:#e4ece5;margin:0;font-size:1.04rem}.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.meta span{font-size:.79rem;border-radius:99px;border:1px solid #6f8a7c;padding:5px 11px}
+.wrap{max-width:980px;margin:auto;padding:22px 16px 70px}.intro{background:var(--sand);padding:13px 18px;border-radius:13px;margin:6px 0 18px;font-size:.94rem}.intro strong{color:var(--forest)}.nav{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}.nav a{text-decoration:none;border:1px solid var(--line);border-radius:99px;padding:7px 12px;color:var(--forest);background:#fff;font-size:.85rem;font-weight:750}
+section{background:var(--paper);border:1px solid var(--line);border-radius:21px;padding:clamp(20px,4vw,30px);margin:18px 0;box-shadow:0 7px 24px rgba(40,61,44,.04)}.kicker{color:var(--rust);font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;font-weight:850}h2{font:700 clamp(1.55rem,3vw,2.1rem)/1.18 Georgia,serif;margin:7px 0 12px;letter-spacing:-.015em}h3{font:700 1.15rem/1.35 Georgia,serif;margin:23px 0 9px}.task{color:#4a5a51;margin:0 0 17px}.note{background:var(--sage);border-radius:13px;padding:14px 16px;margin:15px 0;font-size:.94rem}.note.warm{background:var(--sand)}.muted{color:var(--muted);font-size:.9rem}
+.grammar-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:18px 0}.tile{border:1px solid #d6dfd3;border-radius:15px;background:#f8faf6;padding:17px}.tile b{display:block;color:var(--forest);font:700 1.17rem Georgia,serif;margin-bottom:5px}.tile .time{font-size:.72rem;letter-spacing:.07em;color:var(--rust);font-weight:850;text-transform:uppercase}.tile p{margin:0}.bridge{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;background:var(--sand);border-radius:14px;padding:14px 17px;margin:17px 0}.bridge b{display:block;color:var(--forest)}.lex-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.lex{border-radius:13px;background:#f5f7f1;border:1px solid #e0e5db;padding:12px 14px}.lex strong{display:block;font-size:.97rem;color:var(--forest)}.lex span{font-size:.88rem;color:#657168}.lex em{font-size:.87rem;font-style:normal;color:var(--ink);display:block;margin-top:3px}
+.q{padding:12px 0;border-bottom:1px dashed #d9e0d6;line-height:2}.q:last-child{border:0}.number{font-weight:850;color:var(--rust);padding-right:7px}.blank{width:128px;max-width:45vw;line-height:1.2;padding:8px 9px;border:1.5px solid #abbeb0;border-radius:9px;background:#fbfdfa;color:var(--ink);vertical-align:middle}.blank:focus,textarea:focus{outline:2px solid #91b4a1;outline-offset:1px}.blank.ok{background:#e7f4e7;border-color:#50916b}.blank.err{background:#fff1eb;border-color:#bd746a}.verb{font-size:.85rem;color:var(--muted)}.mini-story{font:1.06rem/1.9 Georgia,serif;max-width:760px;background:#f8f8f3;border-left:3px solid #aebdaa;padding:21px 23px;border-radius:0 14px 14px 0}.mini-story p{margin:0 0 14px}.mini-story p:last-child{margin:0}
+.btnrow{display:flex;gap:9px;flex-wrap:wrap;align-items:center;margin-top:17px}.btn{border:1px solid #cdd7cb;background:#fff;color:var(--forest);padding:10px 15px;border-radius:99px;font-weight:750;cursor:pointer;font-size:.9rem}.btn.primary{background:var(--forest);color:#fff;border-color:var(--forest)}.btn:hover{filter:brightness(.97)}.status{font-size:.88rem;color:var(--muted);min-height:1em}.status.success{color:var(--success)}.status.error{color:var(--error)}
+.writing{display:grid;gap:13px}.wq label{display:block;margin-bottom:6px;font-weight:650;font-size:.94rem}textarea{width:100%;min-height:82px;padding:12px 13px;border-radius:12px;border:1.5px solid #b5c5b7;background:white;resize:vertical;color:var(--ink)}textarea.large{min-height:166px}.prompt-list{padding-left:22px;margin-top:10px}.prompt-list li{margin:6px 0}
+details{border:1px solid #e0e3d8;border-radius:12px;padding:12px 15px;background:#f6f7f1;margin-top:17px}summary{cursor:pointer;color:var(--forest);font-weight:750}details li{margin:7px 0}.footer{text-align:center;color:var(--muted);font-size:.81rem;padding:20px 0}.footer a{color:var(--forest)}
+@media(max-width:680px){.hero{padding:38px 18px}.grammar-grid,.lex-grid,.bridge{grid-template-columns:1fr}section{border-radius:16px}.blank{width:120px}.mini-story{font-size:1rem;padding:15px 17px}}
+@media print{body{background:white}header{background:#fff;color:#111;min-height:0}header p,.eyebrow{color:#333}.meta,.nav,.btnrow,.footer{display:none}section{break-inside:avoid;box-shadow:none}.blank{border:0;border-bottom:1px solid #999;border-radius:0;background:transparent}details{display:none}.hero{padding:18px}}
+</style></head>
+<body>
+<header><div class="hero"><div class="eyebrow">DARIA KUZNO · ITALIANO · AYGUL · HOMEWORK · 30.11.2026</div>
+<h1>C'è o c'era?</h1>
+<p>Что есть сейчас? Что было раньше? Учимся рассказывать о знакомых местах, находить нужные вещи и говорить о повседневных ситуациях.</p>
+<div class="meta"><span>A2</span><span>40–45 минут</span><span>C'è / ci sono</span><span>C'era / c'erano</span><span>Лексика для жизни</span></div></div></header>
+<main class="wrap">
+<div class="intro"><strong>Как выполнять:</strong> сначала прочитай памятку. В заданиях с короткими ответами вписывай слова и нажимай «Проверить». В заданиях с развёрнутыми ответами пиши целое предложение. В конце скопируй письменные ответы и отправь преподавателю в Telegram, а устный рассказ отправь отдельным голосовым сообщением. Всё введённое сохраняется в этом браузере.</div>
+<nav class="nav"><a href="#memo">Памятка</a><a href="#words">Лексика</a><a href="#today">Сейчас / раньше</a><a href="#usewords">Слова в ситуациях</a><a href="#reading">Чтение</a><a href="#translate">Перевод</a><a href="#speaking">Речь</a></nav>
+<section id="memo">
+<div class="kicker">01 · Promemoria</div>
+<h2>Есть / было / были</h2>
+<p class="task">Смотри на <strong>число предметов</strong> и на <strong>время</strong>. Четыре формы — одна понятная схема.</p>
+<div class="grammar-grid">
+<div class="tile"><div class="time">Сейчас · один предмет</div><b>C'È</b><p><strong>C'è</strong> una farmacia vicino a casa.<br>Рядом с домом есть аптека.</p></div>
+<div class="tile"><div class="time">Сейчас · несколько предметов</div><b>CI SONO</b><p><strong>Ci sono</strong> due farmacie in centro.<br>В центре есть две аптеки.</p></div>
+<div class="tile"><div class="time">Раньше · один предмет / масса</div><b>C'ERA</b><p>Ieri <strong>c'era</strong> una fila.<br>Вчера была очередь.</p></div>
+<div class="tile"><div class="time">Раньше · несколько предметов</div><b>C'ERANO</b><p>Ieri <strong>c'erano</strong> molte persone.<br>Вчера было много людей.</p></div>
+</div>
+<div class="bridge"><div><b>Сейчас</b>Nel bar <strong>c'è</strong> un tavolo libero.<br>Nel bar <strong>ci sono</strong> tre tavoli liberi.</div><div><b>Вчера</b>Nel bar <strong>c'era</strong> un tavolo libero.<br>Nel bar <strong>c'erano</strong> tre tavoli liberi.</div></div>
+<div class="note"><strong>Отрицание:</strong> <i>Non c'è posto.</i> — Нет места. <i>Non c'erano tavoli liberi.</i> — Не было свободных столиков.<br><strong>Вопрос:</strong> <i>C'è una presa qui?</i> — Здесь есть розетка?</div>
+<div class="note warm"><strong>Не путай с è / sono.</strong> <i>In centro <b>c'è</b> una farmacia</i> — сообщаем, что аптека там есть. <i>La farmacia <b>è</b> aperta</i> — говорим, какая она. <i>Ci sono due bar</i> — есть два бара. <i>I bar sono pieni</i> — бары заполнены.</div>
+</section>
+<section id="words">
+<div class="kicker">02 · Lessico utile</div><h2>12 выражений, которые пригодятся</h2>
+<p class="task">Прочитай словосочетания вслух. Не учи отдельные слова: обращай внимание на целую фразу. В следующих упражнениях эти слова будут повторяться.</p>
+<div class="lex-grid">
+<div class="lex"><strong>la fermata</strong><span>остановка</span><em>C'è una fermata qui vicino?</em></div>
+<div class="lex"><strong>il parcheggio</strong><span>парковка</span><em>Non c'erano parcheggi liberi.</em></div>
+<div class="lex"><strong>la fila</strong><span>очередь</span><em>C'era una fila lunghissima.</em></div>
+<div class="lex"><strong>il bancomat</strong><span>банкомат</span><em>C'è un bancomat in zona?</em></div>
+<div class="lex"><strong>la farmacia</strong><span>аптека</span><em>Ci sono due farmacie in centro.</em></div>
+<div class="lex"><strong>i lavori in corso</strong><span>ремонтные работы</span><em>Ieri c'erano lavori in corso.</em></div>
+<div class="lex"><strong>l'ascensore</strong><span>лифт</span><em>Nella casa vecchia non c'era l'ascensore.</em></div>
+<div class="lex"><strong>la presa</strong><span>розетка</span><em>C'è una presa vicino al tavolo?</em></div>
+<div class="lex"><strong>il caricabatterie</strong><span>зарядное устройство</span><em>Hai un caricabatterie?</em></div>
+<div class="lex"><strong>il posto libero</strong><span>свободное место</span><em>Ci sono posti liberi?</em></div>
+<div class="lex"><strong>gli orari</strong><span>расписание / часы работы</span><em>Sul sito ci sono gli orari.</em></div>
+<div class="lex"><strong>la connessione</strong><span>соединение / связь</span><em>Oggi non c'è connessione.</em></div>
+</div>
+</section>
+<section id="today">
+<div class="kicker">03 · Oggi e ieri · 8 minuti</div><h2>Что есть сейчас, а что было вчера?</h2>
+<p class="task"><strong>Напиши в пропусках:</strong> <i>c'è, ci sono, c'era, c'erano</i>. Отрицание <i>non</i> уже дано там, где нужно. После проверки прочитай пары вслух.</p>
+<div id="formsQuestions"></div>
+<div class="btnrow"><button class="btn primary" data-check="forms">Проверить</button><button class="btn" data-reset="forms">Очистить</button><span id="feedback-forms" class="status" role="status"></span></div>
+<div class="note warm"><strong>Скажи без подсказки:</strong> Ieri in centro c'era… / Oggi in centro c'è… / Ieri c'erano… / Oggi ci sono…</div>
+</section>
+<section id="usewords">
+<div class="kicker">04 · Lessico in pratica · 7 minuti</div><h2>Какое слово нужно в этой ситуации?</h2>
+<p class="task"><strong>Впиши подходящее итальянское слово</strong> из словаря выше. Здесь тренируем лексику, а не окончания глаголов. Для некоторых ответов нужна форма множественного числа.</p>
+<div id="vocabQuestions"></div>
+<div class="btnrow"><button class="btn primary" data-check="vocab">Проверить</button><button class="btn" data-reset="vocab">Очистить</button><span id="feedback-vocab" class="status" role="status"></span></div>
+</section>
+<section id="reading">
+<div class="kicker">05 · Leggiamo · 7 minuti</div><h2>Due pomeriggi diversi</h2>
+<p class="task"><strong>Прочитай текст.</strong> Найди четыре конструкции с <i>c'era / c'erano</i> и четыре с <i>c'è / ci sono</i>. Затем ответь письменно на три вопроса под текстом. Не нужно переводить каждое слово.</p>
+<div class="mini-story">
+<p>Sabato pomeriggio sono andata in centro con Marta. Davanti al museo <b>c'era</b> una fila lunga e vicino alla fermata <b>c'erano</b> dei lavori in corso. Nel primo bar non <b>c'erano</b> posti liberi e non <b>c'era</b> nemmeno un tavolo fuori.</p>
+<p>Abbiamo trovato un altro locale in una piccola piazza. Lì <b>c'erano</b> poche persone e vicino al nostro tavolo <b>c'era</b> una presa per caricare il telefono. Alla fine abbiamo passato un bel pomeriggio.</p>
+<p>Oggi sono tornata nella stessa zona: davanti al museo non <b>c'è</b> più la fila, vicino alla fermata non <b>ci sono</b> lavori in corso e al primo bar <b>ci sono</b> alcuni tavoli liberi. In piazza adesso <b>c'è</b> anche un nuovo cartello con gli orari degli autobus.</p>
+</div>
+<div class="writing" id="readingAnswers"></div>
+<details><summary>Посмотреть ответы на вопросы</summary><ol><li>Davanti al museo c'era una fila e vicino alla fermata c'erano dei lavori in corso.</li><li>Nel primo bar non c'erano posti liberi; hanno trovato un altro locale in una piccola piazza.</li><li>Oggi non c'è più la fila, non ci sono lavori in corso e ci sono tavoli liberi al primo bar.</li></ol></details>
+</section>
+<section id="translate">
+<div class="kicker">06 · Dalla frase al discorso · 10 minuti</div><h2>Теперь составь предложения сама</h2>
+<p class="task"><strong>Сначала скажи предложение вслух, затем напиши его по-итальянски.</strong> Возвращайся к памятке только при необходимости. Проверка здесь не автоматическая, потому что возможны разные правильные варианты.</p>
+<div class="writing" id="translationAnswers"></div>
+<details><summary>Возможные варианты перевода — открой после выполнения</summary>
+<ol><li>Vicino a casa mia c'è una farmacia.</li><li>Ieri davanti al museo c'era una fila.</li><li>Ci sono posti liberi in questo bar?</li><li>Prima, in questo palazzo, non c'era l'ascensore.</li><li>Oggi in strada ci sono lavori in corso.</li><li>Ieri non c'erano parcheggi liberi.</li><li>C'è una presa in questa stanza?</li><li>L'anno scorso qui c'erano due negozi; adesso c'è un solo negozio.</li></ol>
+<p class="muted">Это образцы: другой естественный порядок слов тоже возможен.</p></details>
+<h3>Найди ошибку</h3><p class="task">Исправь <strong>каждую фразу целиком</strong>. В каждом примере одна ошибка.</p>
+<div class="writing" id="corrections"></div>
+<details><summary>Показать исправления</summary><ol><li>Nel quartiere <b>c'è</b> una farmacia.</li><li>Ieri sera al bar <b>c'erano</b> molte persone.</li><li>Nella stanza <b>c'erano</b> due prese.</li><li>Oggi vicino alla fermata <b>ci sono</b> lavori in corso.</li></ol></details>
+</section>
+<section id="speaking">
+<div class="kicker">07 · Parliamo · 5 minuti</div><h2>Un posto che conosco</h2>
+<p class="task"><strong>Запиши голосовое сообщение на 60–90 секунд.</strong> Выбери знакомое место: свой квартал, кафе, дом, город или площадь. Расскажи, что там <strong>есть сейчас</strong> и что <strong>было раньше</strong>. Можно рассказать реальную историю или придумать ситуацию.</p>
+<div class="note"><strong>Опора, если сложно начать:</strong> <i>Vicino a casa mia c'è… / Nel mio quartiere ci sono… / Prima c'era… / Qualche anno fa c'erano… / Adesso non c'è più…</i><br><br><strong>Минимум:</strong> одна фраза с <i>c'è</i>, одна с <i>ci sono</i>, одна с <i>c'era</i> и одна с <i>c'erano</i>. Используй ещё 3–4 слова из словаря.</div>
+<p class="task"><strong>Письменно, по желанию:</strong> набросай 4–5 опорных фраз. Не читай их дословно в голосовом сообщении.</p>
+<textarea class="large" data-saved="voice-notes" aria-label="Опорные фразы для устного рассказа" placeholder="Oggi nel mio quartiere c'è..."></textarea>
+<div class="btnrow"><button class="btn primary" id="copyAll">Скопировать письменные ответы</button><button class="btn" id="print">Распечатать</button><span id="copyFeedback" class="status" role="status"></span></div>
+<p class="muted">После копирования вставь ответы в сообщение преподавателю в Telegram. Голосовое сообщение отправь отдельно: этот сайт сам ничего не отправляет.</p>
+</section>
+<div class="footer">DARIA KUZNO · ITALIANO · AYGUL · 30 NOVEMBRE 2026</div>
+</main>
+<script>
+(function(){
+"use strict";
+var storagePrefix="ayg_20261130_";
+function read(k){try{return localStorage.getItem(storagePrefix+k)||""}catch(e){return""}}
+function store(k,v){try{localStorage.setItem(storagePrefix+k,v)}catch(e){}}
+function normal(x){return String(x||"").normalize("NFC").trim().toLowerCase().replace(/[’‘]/g,"'").replace(/\s+/g," ")}
+var forms=[
+["Oggi al bar [[c'è]] un tavolo libero.","Ieri al bar non [[c'erano]] tavoli liberi."],
+["Oggi in centro [[ci sono]] molte persone.","Ieri in centro [[c'era]] poca gente."],
+["Oggi vicino a casa [[c'è]] un parcheggio nuovo.","Prima non [[c'erano]] parcheggi."],
+["Oggi in biblioteca [[ci sono]] due prese libere.","Ieri non [[c'era]] nemmeno una presa libera."],
+["Oggi davanti alla farmacia [[c'è]] una fila.","Ieri davanti alla farmacia non [[c'era]] nessuno."]
+];
+var vocab=[
+["Devo prelevare contanti. Dove c'è un [[bancomat]]?"],
+["L'autobus arriva fra dieci minuti. La [[fermata]] è qui vicino?"],
+["Non voglio fare le scale. In questo palazzo c'è l'[[ascensore]]?"],
+["Il telefono è scarico. Hai un [[caricabatterie]]?"],
+["In questo bar non ci sono [[posti]] liberi."],
+["Per entrare al museo c'era una lunga [[fila]]."],
+["Qui non c'è una [[presa]] per caricare il telefono."],
+["Ieri in strada c'erano [[lavori]] in corso."]
+];
+var fill={forms:[],vocab:[]};
+function appendMarked(str,target,group,index){
+var pos=0,rx=/\[\[([^\]]+)\]\]/g,match;
+while((match=rx.exec(str))!==null){
+target.appendChild(document.createTextNode(str.slice(pos,match.index)));
+var input=document.createElement("input");input.className="blank";input.type="text";input.autocomplete="off";input.spellcheck=false;input.dataset.answer=match[1];input.dataset.save=group+"-"+index+"-"+fill[group].length;input.value=read(input.dataset.save);input.setAttribute("aria-label","Пропуск в предложении "+(index+1));input.addEventListener("input",function(){store(this.dataset.save,this.value);this.classList.remove("ok","err");document.getElementById("feedback-"+group).textContent=""});
+target.appendChild(input);fill[group].push(input);pos=rx.lastIndex;
+}
+target.appendChild(document.createTextNode(str.slice(pos)));
+}
+forms.forEach(function(pair,i){pair.forEach(function(sentence,j){var d=document.createElement("div");d.className="q";var num=document.createElement("span");num.className="number";num.textContent=(i+1)+(j===0?"a. ":"b. ");d.appendChild(num);appendMarked(sentence,d,"forms",i*2+j);document.getElementById("formsQuestions").appendChild(d)})});
+vocab.forEach(function(item,i){var d=document.createElement("div");d.className="q";var num=document.createElement("span");num.className="number";num.textContent=(i+1)+". ";d.appendChild(num);appendMarked(item[0],d,"vocab",i);document.getElementById("vocabQuestions").appendChild(d)});
+function mark(group){
+var list=fill[group],correct=0,filled=0;
+list.forEach(function(el){var a=normal(el.dataset.answer),v=normal(el.value);el.classList.remove("ok","err");if(v){filled++;if(v===a){el.classList.add("ok");correct++}else{el.classList.add("err")}}});
+var st=document.getElementById("feedback-"+group);st.textContent="Верно "+correct+" из "+list.length+". Заполнено: "+filled+".";st.className="status "+(correct===list.length?"success":"");}
+document.querySelectorAll("[data-check]").forEach(function(b){b.addEventListener("click",function(){mark(b.dataset.check)})});
+document.querySelectorAll("[data-reset]").forEach(function(b){b.addEventListener("click",function(){var group=b.dataset.reset;fill[group].forEach(function(el){el.value="";store(el.dataset.save,"");el.classList.remove("ok","err")});document.getElementById("feedback-"+group).textContent=""})});
+var openGroups={
+readingAnswers:[
+"Che cosa c'era vicino al museo e alla fermata sabato?",
+"Perché Marta e la narratrice hanno cercato un altro bar?",
+"Che cosa è cambiato oggi nella stessa zona?"
+],
+translationAnswers:[
+"Рядом с моим домом есть аптека.",
+"Вчера возле музея была очередь.",
+"В этом кафе есть свободные места?",
+"Раньше в этом доме не было лифта.",
+"Сегодня на улице ремонтные работы.",
+"Вчера не было свободных парковочных мест.",
+"В этой комнате есть розетка?",
+"В прошлом году здесь было два магазина, а теперь один."
+],
+corrections:[
+"Nel quartiere è una farmacia.",
+"Ieri sera al bar ci sono molte persone.",
+"Nella stanza c'era due prese.",
+"Oggi vicino alla fermata c'è lavori in corso."
+]
+};
+Object.keys(openGroups).forEach(function(group){var host=document.getElementById(group);openGroups[group].forEach(function(question,i){var box=document.createElement("div");box.className="wq";var label=document.createElement("label");label.textContent=(i+1)+". "+question;var textarea=document.createElement("textarea");var key=group+"-"+i;textarea.value=read(key);textarea.setAttribute("aria-label",question);textarea.placeholder="Напиши полный ответ по-итальянски…";textarea.addEventListener("input",function(){store(key,textarea.value)});box.appendChild(label);box.appendChild(textarea);host.appendChild(box)})});
+document.querySelectorAll("[data-saved]").forEach(function(el){var k=el.dataset.saved;el.value=read(k);el.addEventListener("input",function(){store(k,el.value)})});
+document.getElementById("copyAll").addEventListener("click",function(){
+var sections=[["Проверка форм",fill.forms.map(function(el,i){return (i+1)+". "+el.value}).join("\n")],["Практическая лексика",fill.vocab.map(function(el,i){return (i+1)+". "+el.value}).join("\n")]];
+Object.keys(openGroups).forEach(function(group){var title=group==="readingAnswers"?"Ответы по тексту":group==="translationAnswers"?"Перевод":"Исправленные ошибки";var a=[];document.querySelectorAll("#"+group+" textarea").forEach(function(el,i){a.push((i+1)+". "+el.value)});sections.push([title,a.join("\n")])});
+sections.push(["Опорные фразы для рассказа",document.querySelector('[data-saved="voice-notes"]').value]);
+var result="Айгуль · домашняя работа 30.11.2026\n\n"+sections.map(function(x){return x[0]+"\n"+x[1]}).join("\n\n");
+var status=document.getElementById("copyFeedback");
+if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(result).then(function(){status.textContent="Ответы скопированы. Вставь их в Telegram."}).catch(function(){fallback()})}else fallback();
+function fallback(){var temp=document.createElement("textarea");temp.value=result;temp.style.position="fixed";temp.style.top="-9999px";document.body.appendChild(temp);temp.select();var ok=false;try{ok=document.execCommand("copy")}catch(e){}document.body.removeChild(temp);status.textContent=ok?"Ответы скопированы. Вставь их в Telegram.":"Копирование недоступно: выдели ответы вручную."}
+});
+document.getElementById("print").addEventListener("click",function(){window.print()});
+})();
+</script>
+</body></html>
