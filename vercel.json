@@ -106,6 +106,14 @@
       "destination": "/students/rel-k2m7/index.html"
     },
     {
+      "source": "/rel-k2m7/trainer",
+      "destination": "/students/rel-k2m7/trainer/index.html"
+    },
+    {
+      "source": "/rel-k2m7/trainer/",
+      "destination": "/students/rel-k2m7/trainer/index.html"
+    },
+    {
       "source": "/rel-k2m7/:path*",
       "destination": "/students/rel-k2m7/:path*"
     },
