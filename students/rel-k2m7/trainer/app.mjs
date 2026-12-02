@@ -16,6 +16,23 @@ const typeLabels = {
   contrast: 'Две ситуации',
 };
 
+const PRAISE_FIRST_TRY = [
+  'Bravissima!', 'Ottimo lavoro!', 'Perfetto!', 'Proprio così!',
+  'Esatto!', 'Ben fatto!', 'Molto bene!', 'Ottima risposta!',
+];
+const PRAISE_AFTER_RETRY = [
+  'Bene, ora sì!', 'Brava, ci sei arrivata!', 'Ecco, così va bene!',
+  'Ottimo, hai trovato la risposta!', 'Esatto, adesso è giusto!',
+  'Molto bene, hai corretto la frase!',
+];
+
+function praiseFor(exercise, result) {
+  // Consistent across page reloads, varied between exercises.
+  const hash = [...exercise.id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 0);
+  const variants = result.firstCorrect ? PRAISE_FIRST_TRY : PRAISE_AFTER_RETRY;
+  return variants[hash % variants.length];
+}
+
 function emptyState() {
   return {
     schemaVersion: 1,
@@ -515,7 +532,7 @@ function handleCheck() {
   if (assessment.correct) {
     result.status = 'correct';
     result.firstCorrect = result.attempts === 1;
-    showFeedback('', result.firstCorrect ? 'Perfetto! С первой попытки.' : 'Bene! Теперь верно.', exercise.explanation);
+    showFeedback('', praiseFor(exercise, result), exercise.explanation);
     $('hintButton').hidden = true;
     $('checkAnswer').hidden = true;
     $('nextExercise').hidden = false;
@@ -545,7 +562,7 @@ function restoreCompletedExercise(exercise, result) {
   $('hintButton').hidden = true;
   $('checkAnswer').hidden = true;
   $('nextExercise').hidden = false;
-  if (result.status === 'correct') showFeedback('', result.firstCorrect ? 'Perfetto! С первой попытки.' : 'Bene! Теперь верно.', exercise.explanation);
+  if (result.status === 'correct') showFeedback('', praiseFor(exercise, result), exercise.explanation);
   else if (result.status === 'accepted') showFeedback('', 'Отмечено как корректный вариант.', 'Этот ответ не записан как ошибка в essere / esserci.');
   else if (result.status === 'teacher-review') showFeedback('', 'Сохранено для проверки преподавателем.', 'Этот ответ не записан как ошибка в essere / esserci.');
   else {
@@ -632,6 +649,7 @@ function finishSession() {
 }
 
 function renderResult(summary) {
+  $('resultTitle').textContent = summary.firstCorrect === summary.completed ? 'Bravissima, Elena!' : 'Complimenti, Elena!';
   $('resultCompleted').textContent = summary.completed;
   $('resultFirstTry').textContent = summary.firstCorrect;
   $('resultLead').textContent = summary.firstCorrect === summary.completed
