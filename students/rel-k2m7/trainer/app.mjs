@@ -154,6 +154,40 @@ function buildNormalQueue() {
   return queue;
 }
 
+function buildMoreQueue() {
+  // Prefer questions not shown in the previous session. Old progress is kept.
+  const previous = state.history[state.history.length - 1];
+  const recentIds = Array.isArray(previous?.exerciseIds)
+    ? previous.exerciseIds
+    : EXERCISES.filter((exercise) => state.completed[exercise.id]?.lastSeen === localDate()).map((exercise) => exercise.id);
+  const recent = new Set(recentIds);
+  const used = new Set();
+  const queue = [];
+  const plan = ['translate', 'build', 'correct', 'question', 'translate', 'dialogue', 'contrast', 'translate', 'build', 'contrast'];
+
+  function append(exercise) {
+    if (!exercise || used.has(exercise.id)) return;
+    used.add(exercise.id);
+    queue.push({ id: exercise.id, source: 'base' });
+  }
+
+  plan.forEach((type) => {
+    append(rankedPool(type, new Set([...used, ...recent]))[0]);
+  });
+
+  // Fill missing slots with other unfamiliar tasks, then recycle only if needed.
+  while (queue.length < BASE_SESSION_SIZE) {
+    const unseen = shuffle(EXERCISES.filter((exercise) => !used.has(exercise.id) && !recent.has(exercise.id)))
+      .sort((first, second) => (state.completed[first.id]?.timesSeen || 0) - (state.completed[second.id]?.timesSeen || 0)
+        || first.difficulty - second.difficulty);
+    const fallback = unseen[0] || shuffle(EXERCISES.filter((exercise) => !used.has(exercise.id)))
+      .sort((first, second) => (state.completed[first.id]?.timesSeen || 0) - (state.completed[second.id]?.timesSeen || 0))[0];
+    if (!fallback) break;
+    append(fallback);
+  }
+  return queue;
+}
+
 function buildReviewQueue() {
   const targets = dueTargets(true);
   const used = new Set();
@@ -169,7 +203,7 @@ function buildReviewQueue() {
 }
 
 function newSession(mode = 'normal') {
-  const queue = mode === 'review' ? buildReviewQueue() : buildNormalQueue();
+  const queue = mode === 'review' ? buildReviewQueue() : mode === 'more' ? buildMoreQueue() : buildNormalQueue();
   if (!queue.length) return false;
   state.activeSession = {
     id: `${Date.now()}-${Math.random().toString(16).slice(2)}`,
@@ -588,6 +622,7 @@ function finishSession() {
     firstCorrect,
     targets: [...targetErrors],
     mode: session.mode,
+    exerciseIds: entries.map(({ exercise }) => exercise.id),
   };
   state.history = [...state.history, summary].slice(-30);
   state.lastSessionDate = summary.date;
@@ -612,6 +647,7 @@ function renderResult(summary) {
     : 'Выполненные задания учтены. Следующая тренировка подберёт другие бытовые ситуации.';
   $('resultFocus').append(strong, paragraph);
   $('resultReview').disabled = dueTargets(true).length === 0;
+  $('resultMore').disabled = EXERCISES.length < BASE_SESSION_SIZE;
   showScreen('resultScreen');
 }
 
@@ -694,6 +730,7 @@ $('hintButton').addEventListener('click', showHint);
 $('nextExercise').addEventListener('click', nextExercise);
 $('resultHome').addEventListener('click', goHome);
 $('resultReview').addEventListener('click', () => newSession('review'));
+$('resultMore').addEventListener('click', () => newSession('more'));
 
 updateHome();
 if (state.activeSession && !state.activeSession.queue.every((entry) => exerciseById[entry.id])) {
