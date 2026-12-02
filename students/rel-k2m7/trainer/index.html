@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#f6f1e7">
+  <title>Italiano Trainer · Elena</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <section id="homeScreen" class="screen home-screen" aria-labelledby="homeTitle">
+      <header class="brand-row">
+        <a class="brand" href="/rel-k2m7/" aria-label="Вернуться в личный кабинет">
+          <span class="brand-mark" aria-hidden="true">IT</span>
+          <span>Italiano Trainer</span>
+        </a>
+        <button id="openProgress" class="icon-button" type="button" aria-label="Открыть прогресс">
+          <span aria-hidden="true">↗</span>
+        </button>
+      </header>
+
+      <div class="welcome-copy">
+        <p class="eyebrow">Un po’ ogni giorno.</p>
+        <h1 id="homeTitle"><span id="greeting">Buonasera</span>, Елена!</h1>
+        <p>Короткая практика, чтобы нужная форма приходила в голову сама.</p>
+      </div>
+
+      <article class="today-card">
+        <div class="today-topline">
+          <span>Сегодняшняя тренировка</span>
+          <span class="duration">≈ 8 минут</span>
+        </div>
+        <div class="topic-icon" aria-hidden="true">È</div>
+        <h2>Essere o esserci?</h2>
+        <p>Местонахождение или наличие — решаем по смыслу, а не по артиклю.</p>
+        <button id="startTraining" class="primary-button" type="button">Начать тренировку <span aria-hidden="true">→</span></button>
+        <button id="resumeTraining" class="secondary-button" type="button" hidden>Продолжить тренировку</button>
+      </article>
+
+      <nav class="home-actions" aria-label="Дополнительные разделы">
+        <button id="reviewMistakes" class="home-action" type="button">
+          <span class="action-icon" aria-hidden="true">↻</span>
+          <span><strong>Повторить ошибки</strong><small id="reviewCount">Пока очередь пуста</small></span>
+          <span aria-hidden="true">›</span>
+        </button>
+        <button id="showProgress" class="home-action" type="button">
+          <span class="action-icon" aria-hidden="true">◎</span>
+          <span><strong>Мой прогресс</strong><small id="progressSummary">Начнём с первой тренировки</small></span>
+          <span aria-hidden="true">›</span>
+        </button>
+        <button id="showRules" class="home-action" type="button">
+          <span class="action-icon" aria-hidden="true">?</span>
+          <span><strong>Короткие правила</strong><small>Essere и esserci без ловушек</small></span>
+          <span aria-hidden="true">›</span>
+        </button>
+      </nav>
+
+      <p id="storageNotice" class="storage-notice">Прогресс хранится только на этом устройстве.</p>
+    </section>
+
+    <section id="trainingScreen" class="screen training-screen" aria-labelledby="exerciseTitle" hidden>
+      <header class="training-header">
+        <button id="exitTraining" class="icon-button back-button" type="button" aria-label="Выйти на главный экран">←</button>
+        <div class="training-progress-copy">
+          <strong>Essere o esserci?</strong>
+          <span id="exercisePosition">1/10</span>
+        </div>
+        <button id="openTrainingRules" class="icon-button" type="button" aria-label="Открыть короткие правила">?</button>
+        <div class="progress-track" aria-hidden="true"><i id="trainingBar"></i></div>
+      </header>
+
+      <article class="exercise-card">
+        <p id="exerciseType" class="eyebrow">Перевод</p>
+        <h1 id="exerciseTitle">Задание</h1>
+        <p id="exerciseInstruction" class="instruction"></p>
+        <div id="exercisePrompt" class="exercise-prompt"></div>
+        <div id="exerciseWork" class="exercise-work"></div>
+        <div id="feedback" class="feedback" role="status" aria-live="polite" hidden></div>
+      </article>
+
+      <div class="training-actions">
+        <button id="hintButton" class="text-button" type="button">Подсказка</button>
+        <button id="checkAnswer" class="primary-button" type="button">Проверить</button>
+        <button id="nextExercise" class="primary-button" type="button" hidden>Дальше <span aria-hidden="true">→</span></button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen result-screen" aria-labelledby="resultTitle" hidden>
+      <div class="result-mark" aria-hidden="true">✓</div>
+      <p class="eyebrow">Allenamento completato</p>
+      <h1 id="resultTitle">Отличная работа!</h1>
+      <p id="resultLead" class="result-lead"></p>
+      <div class="result-stats">
+        <div><strong id="resultCompleted">10</strong><span>заданий</span></div>
+        <div><strong id="resultFirstTry">0</strong><span>с первой попытки</span></div>
+      </div>
+      <div id="resultFocus" class="result-focus"></div>
+      <div class="result-actions">
+        <button id="resultReview" class="primary-button" type="button">Повторить ошибки</button>
+        <button id="resultHome" class="secondary-button" type="button">На главный экран</button>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="infoDialog" class="info-dialog">
+    <div class="dialog-header">
+      <div><p id="dialogEyebrow" class="eyebrow"></p><h2 id="dialogTitle"></h2></div>
+      <button id="closeDialog" class="icon-button" type="button" aria-label="Закрыть">×</button>
+    </div>
+    <div id="dialogContent" class="dialog-content"></div>
+  </dialog>
+
+  <template id="textAnswerTemplate">
+    <div class="answer-field">
+      <label></label>
+      <textarea rows="3" autocomplete="off" autocapitalize="sentences" spellcheck="false"></textarea>
+      <div class="accent-row" aria-label="Итальянские символы">
+        <span>Вставить:</span>
+        <button type="button" data-char="è">è</button>
+        <button type="button" data-char="é">é</button>
+        <button type="button" data-char="à">à</button>
+        <button type="button" data-char="ì">ì</button>
+        <button type="button" data-char="ò">ò</button>
+        <button type="button" data-char="ù">ù</button>
+        <button type="button" data-char="’">’</button>
+      </div>
+    </div>
+  </template>
+
+  <script type="module" src="./app.mjs"></script>
+</body>
+</html>
