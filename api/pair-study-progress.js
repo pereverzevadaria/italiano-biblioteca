@@ -1,5 +1,5 @@
 'use strict';
-const UPSTREAM=process.env.PAIR_STUDY_PROGRESS_URL||''; // Set deployment URL server-side only.
+const UPSTREAM=process.env.PAIR_STUDY_PROGRESS_URL||'https://script.google.com/macros/s/AKfycbycv2lz1_QFRNbjlwJKvrzRDhGHdevBg7PQoNhIi9j-UeS6HiMSaUEET0V0TkYCRw4/exec'; // Set deployment URL server-side only.
 const ORIGIN='https://study.dariakuzno.it';
 const validProfile=new Set(['elena','ruslan']);
 const topics=new Set(['essere-esserci','panettone-pandoro']);
