@@ -1,7 +1,10 @@
 import { EXERCISES, TARGET_LABELS, TRAINER_MODULE } from './exercises.mjs';
 import { assessAnswer } from './checker.mjs';
+import {getProfile,progressKey,reportSession,flushOutbox,reportingStatus,hasReportingConsent,stopReporting} from './progress.mjs';
 
-const STORAGE_KEY = 'italiano-trainer-rel-k2m7-v1';
+const PROFILE=getProfile();
+const NAME=PROFILE==='ruslan'?'Руслан':'Елена';
+const STORAGE_KEY=progressKey(PROFILE);
 const BASE_SESSION_SIZE = 10;
 const MAX_SESSION_SIZE = 12;
 const MAX_DUE_REVIEWS = 2;
@@ -30,7 +33,7 @@ function praiseFor(exercise, result) {
   // Consistent across page reloads, varied between exercises.
   const hash = [...exercise.id].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) >>> 0, 0);
   const variants = result.firstCorrect ? PRAISE_FIRST_TRY : PRAISE_AFTER_RETRY;
-  return variants[hash % variants.length];
+  const phrase=variants[hash % variants.length];return PROFILE==='ruslan'?phrase.replace('Bravissima','Bravissimo').replace('Brava,','Bravo,').replace('arrivata','arrivato'):phrase;
 }
 
 function emptyState() {
@@ -575,6 +578,7 @@ function restoreCompletedExercise(exercise, result) {
 function showHint() {
   const exercise = currentExercise();
   if (!exercise) return;
+  const result=currentResult();if(result){result.hintUsed=true;saveState()}
   showFeedback('accent', 'Смысловая подсказка', exercise.hint);
 }
 
@@ -633,6 +637,8 @@ function finishSession() {
   });
 
   const summary = {
+    manualReview: entries.filter(({result})=>result.status==='teacher-review').length,
+    hinted: entries.filter(({result})=>result.hintUsed).length,
     id: session.id,
     date: localDate(),
     completed: entries.length,
@@ -646,15 +652,16 @@ function finishSession() {
   state.activeSession = null;
   saveState();
   renderResult(summary);
+  reportSession(PROFILE,summary).then(sent=>{if(sent)$('resultReport').textContent='Отчёт передан Дарье.'}).catch(()=>{$('resultReport').textContent='Результат сохранён; отправим отчёт при следующем подключении.'});
 }
 
 function renderResult(summary) {
-  $('resultTitle').textContent = summary.firstCorrect === summary.completed ? 'Bravissima, Elena!' : 'Complimenti, Elena!';
+  $('resultTitle').textContent = summary.firstCorrect === summary.completed ? (PROFILE==='ruslan'?'Bravissimo, Ruslan!':'Bravissima, Elena!') : 'Complimenti, '+(PROFILE==='ruslan'?'Ruslan!':'Elena!');
   $('resultCompleted').textContent = summary.completed;
   $('resultFirstTry').textContent = summary.firstCorrect;
   $('resultLead').textContent = summary.firstCorrect === summary.completed
     ? 'Сегодня все ответы получились сразу. Следующее повторение появится по расписанию.'
-    : `Ты закончила короткую тренировку и самостоятельно решила ${summary.firstCorrect} заданий с первой попытки.`;
+    : `Тренировка завершена. Самостоятельно с первой попытки: ${summary.firstCorrect} из ${summary.completed}.`;
   const labels = summary.targets.map((target) => TARGET_LABELS[target] || target);
   $('resultFocus').replaceChildren();
   const strong = document.createElement('strong');
@@ -664,6 +671,7 @@ function renderResult(summary) {
     ? `${[...new Set(labels)].join(', ')}. Эти конструкции вернутся в новых ситуациях.`
     : 'Выполненные задания учтены. Следующая тренировка подберёт другие бытовые ситуации.';
   $('resultFocus').append(strong, paragraph);
+  $('resultReport').textContent=reportingStatus(PROFILE);
   $('resultReview').disabled = dueTargets(true).length === 0;
   $('resultMore').disabled = EXERCISES.length < BASE_SESSION_SIZE;
   showScreen('resultScreen');
@@ -683,7 +691,7 @@ function openDialog(kind) {
     const total = state.history.reduce((sum, item) => sum + item.completed, 0);
     const first = state.history.reduce((sum, item) => sum + item.firstCorrect, 0);
     const reviewCount = dueTargets(true).length;
-    $('dialogEyebrow').textContent = 'Только это устройство';
+    $('dialogEyebrow').textContent = 'Твой профиль · '+NAME;
     $('dialogTitle').textContent = 'Мой прогресс';
     $('dialogContent').innerHTML = `
       <div class="progress-list">
@@ -692,13 +700,16 @@ function openDialog(kind) {
         <div class="progress-item"><strong>С первой попытки</strong><span>${first}</span></div>
         <div class="progress-item"><strong>Конструкций в повторении</strong><span>${reviewCount}</span></div>
       </div>
-      <p class="storage-notice">Статистика не определяет уровень языка и не является оценкой.</p>`;
+      <p class="storage-notice">Статистика не определяет уровень языка и не является оценкой.</p><p id="dialogReport" class="storage-notice"></p><button id="disableReport" type="button" class="secondary-button">Отключить будущие отчёты</button>`;
+    $('dialogReport').textContent=reportingStatus(PROFILE);$('disableReport').hidden=!hasReportingConsent(PROFILE);$('disableReport').onclick=()=>{if(confirm('Отключить отправку будущих результатов Дарье? Местный прогресс сохранится.')){stopReporting(PROFILE);$('dialogReport').textContent=reportingStatus(PROFILE);$('disableReport').hidden=true;$('storageNotice').textContent=reportingStatus(PROFILE)}};
   }
   $('infoDialog').showModal();
 }
 
 function updateHome() {
   const hour = new Date().getHours();
+  $('learnerName').textContent=NAME;
+  $('storageNotice').textContent=reportingStatus(PROFILE);
   $('greeting').textContent = hour < 12 ? 'Buongiorno' : hour < 18 ? 'Buon pomeriggio' : 'Buonasera';
   $('resumeTraining').hidden = !state.activeSession;
   $('startTraining').textContent = state.activeSession ? 'Начать новую тренировку →' : 'Начать тренировку →';
@@ -751,6 +762,8 @@ $('resultReview').addEventListener('click', () => newSession('review'));
 $('resultMore').addEventListener('click', () => newSession('more'));
 
 updateHome();
+flushOutbox(PROFILE).then(()=>{$('storageNotice').textContent=reportingStatus(PROFILE)}).catch(()=>{});
+const view=new URL(location.href).searchParams.get('view');if(view==='progress')openDialog('progress');else if(view==='review')$('reviewMistakes').click();
 if (state.activeSession && !state.activeSession.queue.every((entry) => exerciseById[entry.id])) {
   state.activeSession = null;
   saveState();
