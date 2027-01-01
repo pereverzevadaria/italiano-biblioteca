@@ -26,6 +26,69 @@
       </div>
     </section>
 
+    <section class="month" id="private-lesson-counter" style="margin-bottom:18px">
+      <style>#private-lesson-counter [hidden]{display:none!important}.lc-total{font:500 clamp(54px,10vw,76px)/1 Georgia,serif;color:var(--accent);margin:7px 0}.lc-sub{color:var(--muted);font-size:.87rem}.lc-history-row{display:flex;justify-content:space-between;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:.92rem}.lc-history-row strong{color:var(--accent)}.lc-logout{background:none;border:none;color:var(--muted);cursor:pointer;text-decoration:underline;padding:4px 0;font:inherit}.lc-actions{margin-top:12px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}</style>
+      <div class="month-head">
+        <h2>Le mie lezioni</h2><span class="count">Accesso privato</span>
+      </div>
+      <p id="lc-notice" class="lc-sub" aria-live="polite">Caricamento…</p>
+      <div class="lc-actions">
+        <a id="lc-login" class="open" href="https://t.me/dariakuznobot?start=saldo" target="_blank" rel="noopener noreferrer" hidden>Accedi una volta →</a>
+        <button id="lc-retry" class="open" type="button" style="border:0" hidden>Riprova</button>
+      </div>
+      <div id="lc-dashboard" hidden style="padding-top:10px">
+        <span class="type" id="lc-label"></span>
+        <div class="lc-total" id="lc-balance"></div>
+        <p class="lc-sub" id="lc-updated"></p>
+        <details style="margin:18px 0"><summary style="cursor:pointer;font-weight:bold">Storico delle lezioni</summary><p class="lc-sub" id="lc-since"></p><div id="lc-history"></div></details>
+        <button id="lc-logout" type="button" class="lc-logout">Esci</button>
+      </div>
+      <script>(()=>{
+  const byId=id=>document.getElementById(id);
+  const api='/api/pair-lesson-balance';
+  const notice=byId('lc-notice'),login=byId('lc-login'),dashboard=byId('lc-dashboard');
+  const loginKey=new URLSearchParams(location.hash.slice(1)).get('login');
+  if(loginKey!==null)history.replaceState(null,'',location.pathname+location.search);
+  function showGate(msg,canLogin){
+    dashboard.hidden=true;notice.textContent=msg;login.hidden=!canLogin;byId('lc-retry').hidden=canLogin;
+  }
+  function showData(data){
+    if(!data||!Number.isInteger(data.balance)||!Array.isArray(data.history))throw new Error('invalid data');
+    notice.textContent='';login.hidden=true;byId('lc-retry').hidden=true;dashboard.hidden=false;
+    byId('lc-label').textContent=data.balance<0?'Lezioni da saldare':'Lezioni a disposizione';
+    byId('lc-balance').textContent=Math.abs(data.balance);
+    byId('lc-updated').textContent='Aggiornato al '+data.updated;
+    byId('lc-since').textContent='Movimenti registrati dal '+data.since;
+    const hist=byId('lc-history');hist.replaceChildren();
+    if(!data.history.length){const p=document.createElement('p');p.textContent='Nessun movimento nel nuovo registro.';p.style.color='var(--muted)';hist.append(p);}
+    data.history.forEach(r=>{
+      const row=document.createElement('div');row.className='lc-history-row';
+      const left=document.createElement('span');left.textContent=r.date+' · '+(r.delta<0?'Lezione':'Ricarica');
+      const right=document.createElement('strong');right.textContent=(r.delta>0?'+':'')+String(r.delta);
+      row.append(left,right);hist.append(row);
+    });
+  }
+  async function load(key){
+    notice.textContent='Caricamento…';
+    try{
+      const opt={credentials:'same-origin',cache:'no-store'};
+      if(key){opt.method='POST';opt.headers={'Content-Type':'application/json'};opt.body=JSON.stringify({action:'exchange',key});}
+      const r=await fetch(api,opt);
+      if(r.status===401){showGate(key?'Il link è scaduto. Accedi di nuovo.':'Войдите один раз через Telegram. На этом устройстве вход сохранится.',true);return;}
+      if(!r.ok)throw new Error('service');
+      showData(await r.json());
+    }catch(e){showGate('Не удалось загрузить остаток. Попробуйте ещё раз.',false);}
+  }
+  byId('lc-retry').addEventListener('click',()=>load(null));
+  byId('lc-logout').addEventListener('click',async()=>{
+    try{await fetch(api,{method:'POST',credentials:'same-origin',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})});}catch(e){}
+    showGate('Sei uscito dallo spazio personale.',true);
+  });
+  if(loginKey!==null&&!/^[a-f0-9]{64}$/.test(loginKey))showGate('Il link non è valido. Accedi di nuovo.',true);
+  else load(loginKey);
+})();</script>
+    </section>
+
     <section class="month" style="margin-bottom:18px">
       <div class="month-head">
         <h2>Ежедневная практика</h2><span class="count">Новый тренажёр</span>
