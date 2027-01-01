@@ -49,7 +49,7 @@
 <section class="section" id="completa">
 <div class="eyebrow">03 · Completa</div><h2>Вставь слово по памяти</h2>
 <div class="instruction"><strong>Письменно:</strong> впиши <strong>одно недостающее слово</strong> в каждое поле и нажми «Проверить». После правильного ответа <strong>прочитай всё предложение вслух</strong>. Если не вспомнил(а), воспользуйся подсказкой.</div>
-<p class="check-meter" id="fill-progress" aria-live="polite">Правильно: 0 из 8</p><div class="tasks" id="fill-tasks"></div>
+<p class="check-meter" id="fill-progress" aria-live="polite">Правильно: 0 из 8</p><div class="tasks" id="fill-tasks"></div><p id="homework-report" class="check-meter" aria-live="polite"></p>
 </section>
 <section class="section" id="cambia">
 <div class="eyebrow">04 · Cambia la frase</div><h2>Теперь измени фразу</h2>
@@ -63,9 +63,11 @@
 <div class="finals" id="final-tasks"></div>
 <div class="finish"><p><strong>В конце:</strong> вернись к словам, которые не вспомнил(а) с первого раза. Повтори их ещё один раз — без подсказки.</p><a href="#parole" id="go-hard">К трудным карточкам ↑</a></div>
 </section>
-<footer class="footer">DARIA KUZNO · Italiano · Руслан и Елена · 14.12.2026. Отметки трудных карточек и ответы сохраняются только в этом браузере.</footer>
+<footer class="footer">DARIA KUZNO · Italiano · Руслан и Елена · 14.12.2026. Ответы сохраняются в этом браузере. При включённом отчёте Дарье передаётся только итог письменной части, без текста ответов.</footer>
 </main>
-<script>
+<script type="module">
+import {getProfile,reportSession,flushOutbox,reportingStatus,hasReportingConsent} from "/rel-k2m7/trainer/progress.mjs";
+const PROFILE=getProfile();
 const WORDS=[{"id": "w1", "front": "изюм", "back": "l’uvetta", "example": "Nel panettone c’è l’uvetta."}, {"id": "w2", "front": "цукаты", "back": "i canditi", "example": "Nel panettone ci sono i canditi."}, {"id": "w3", "front": "сахарная пудра", "back": "lo zucchero a velo", "example": "Sul pandoro c’è lo zucchero a velo."}, {"id": "w4", "front": "кусочек (десерта)", "back": "una fetta", "example": "Vorrei una fetta di pandoro."}, {"id": "w5", "front": "мягкий, воздушный (о выпечке)", "back": "soffice", "example": "Il pandoro è soffice."}, {"id": "w6", "front": "попробовать на вкус", "back": "assaggiare", "example": "Voglio assaggiare il pandoro."}, {"id": "w7", "front": "в форме звезды", "back": "ha la forma di una stella", "example": "Il pandoro ha la forma di una stella."}, {"id": "w8", "front": "легенда", "back": "una leggenda", "example": "La storia di Toni è una leggenda."}];
 const PHRASES=[{"id": "p1", "front": "В панеттоне есть изюм и цукаты.", "back": "Nel panettone ci sono l’uvetta e i canditi.", "example": "ci sono — перечисляем два ингредиента."}, {"id": "p2", "front": "На пандоро есть сахарная пудра.", "back": "Sul pandoro c’è lo zucchero a velo.", "example": "c’è — говорим об одном ингредиенте."}, {"id": "p3", "front": "У пандоро форма звезды.", "back": "Il pandoro ha la forma di una stella.", "example": "ha la forma di…"}, {"id": "p4", "front": "Я хочу попробовать кусочек пандоро.", "back": "Voglio assaggiare una fetta di pandoro.", "example": "voglio + инфинитив assaggiare."}, {"id": "p5", "front": "История Тони — легенда.", "back": "La storia di Toni è una leggenda.", "example": "una leggenda — не установленный факт."}, {"id": "p6", "front": "Вчера мы купили панеттоне.", "back": "Ieri abbiamo comprato un panettone.", "example": "passato prossimo с avere."}, {"id": "p7", "front": "Вчера мы ходили в кондитерскую.", "back": "Ieri siamo andati in pasticceria.", "example": "passato prossimo с essere; смешанная пара: andati."}, {"id": "p8", "front": "Панеттоне происходит из Милана.", "back": "Il panettone viene da Milano.", "example": "venire da — происхождение."}, {"id": "p9", "front": "Для двух человек достаточно двух кусочков.", "back": "Per due persone bastano due fette.", "example": "bastano — несколько кусочков."}];
 const FILL=[{"id": "f1", "q": "Nel panettone ci sono l’uvetta e i _____.", "answer": "canditi", "hint": "цукаты · c…", "full": "Nel panettone ci sono l’uvetta e i canditi."}, {"id": "f2", "q": "Sul pandoro c’è lo zucchero a _____.", "answer": "velo", "hint": "сахарная пудра · v…", "full": "Sul pandoro c’è lo zucchero a velo."}, {"id": "f3", "q": "Il pandoro ha la _____ di una stella.", "answer": "forma", "hint": "форма · f…", "full": "Il pandoro ha la forma di una stella."}, {"id": "f4", "q": "Vorrei una _____ di pandoro.", "answer": "fetta", "hint": "кусочек · f…", "full": "Vorrei una fetta di pandoro."}, {"id": "f5", "q": "Il panettone è alto e _____.", "answer": "soffice", "hint": "мягкий и воздушный · s…", "full": "Il panettone è alto e soffice."}, {"id": "f6", "q": "Voglio _____ il pandoro.", "answer": "assaggiare", "hint": "попробовать на вкус · a…", "full": "Voglio assaggiare il pandoro."}, {"id": "f7", "q": "La storia di Toni è una _____.", "answer": "leggenda", "hint": "не исторический факт · l…", "full": "La storia di Toni è una leggenda."}, {"id": "f8", "q": "Il panettone viene _____ Milano.", "answer": "da", "hint": "venire + предлог происхождения · d…", "full": "Il panettone viene da Milano."}];
@@ -73,8 +75,8 @@ const CHANGES=[{"id": "t1", "label": "C’È → CI SONO", "original": "Sul tavo
 const BONUS=[{"id": "t7", "label": "MANCA → MANCANO", "original": "Manca una fetta di pandoro.", "instruction": "Теперь не хватает двух кусочков пандоро. Измените фразу.", "answer": "Mancano due fette di pandoro.", "hint": "manca (один) → mancano (несколько)"}, {"id": "t8", "label": "DI → DA", "original": "Il panettone è un dolce di Milano.", "instruction": "Скажите иначе: «Панеттоне происходит из Милана». Используйте venire da.", "answer": "Il panettone viene da Milano.", "hint": "è un dolce di Milano / viene da Milano"}];
 const FINALS=[{"id": "e1", "front": "На столе три кусочка пандоро.", "back": "Sul tavolo ci sono tre fette di pandoro."}, {"id": "e2", "front": "В традиционном пандоро нет изюма и цукатов.", "back": "Nel pandoro tradizionale non ci sono l’uvetta e i canditi."}, {"id": "e3", "front": "Для двух человек достаточно одного панеттоне.", "back": "Per due persone basta un panettone."}, {"id": "e4", "front": "Вчера мы купили пандоро, а сегодня хотим его попробовать.", "back": "Ieri abbiamo comprato un pandoro e oggi vogliamo assaggiare il pandoro."}, {"id": "e5", "front": "Панеттоне из Милана, а пандоро из Вероны.", "back": "Il panettone viene da Milano e il pandoro viene da Verona."}, {"id": "e6", "front": "В кондитерской нет панеттоне, но есть пандоро.", "back": "In pasticceria non c’è il panettone, ma c’è il pandoro."}];
 const $=id=>document.getElementById(id);
-const KEY='rel-panettone-2026-12-14-progress-v1';
-let saved={hard:[],answers:{}};
+const KEY='rel-panettone-2026-12-14-progress-v1'+(PROFILE==='ruslan'?'-ruslan':'');
+let saved={hard:[],answers:{},checks:{},hints:{},reportId:null};
 try{const obj=JSON.parse(localStorage.getItem(KEY)||'{}');if(obj&&typeof obj==='object'){saved.hard=Array.isArray(obj.hard)?obj.hard:[];saved.answers=(obj.answers&&typeof obj.answers==='object')?obj.answers:{}};}catch(e){}
 function saveProgress(){try{localStorage.setItem(KEY,JSON.stringify(saved));}catch(e){}}
 let deckMode='words',queue=[],index=0,back=false;
@@ -106,7 +108,9 @@ $('shuffle-cards').onclick=()=>{for(let i=queue.length-1;i>0;i--){const j=Math.f
 $('reset-hard').onclick=()=>{saved.hard=[];saveProgress();$('card-feedback').textContent='Отметки очищены.';if(deckMode==='hard')startDeck();};
 $('go-hard').onclick=()=>{deckMode='hard';startDeck();};
 function norm(t){return String(t).trim().toLocaleLowerCase('it-IT').replace(/[’‘`]/g,"'").replace(/\s+/g,' ');}
-function fillProgress(){const correct=FILL.filter(x=>saved.answers[x.id]&&norm(saved.answers[x.id])===norm(x.answer)).length;$('fill-progress').textContent=`Правильно: ${correct} из ${FILL.length}`;}
+const priorAnswers=new Set(Object.keys(saved.answers).filter(id=>saved.answers[id]&&!saved.checks[id]));
+function maybeReport(){const checks=FILL.filter(x=>saved.checks[x.id]);const note=$('homework-report');note.textContent=(PROFILE==='ruslan'?'Руслан':'Елена')+': проверено '+checks.length+' из 8. '+reportingStatus(PROFILE);if(checks.length!==8||saved.reportId||!hasReportingConsent(PROFILE))return;const date=new Date();const ds=[date.getFullYear(),String(date.getMonth()+1).padStart(2,'0'),String(date.getDate()).padStart(2,'0')].join('-');const id=Date.now()+'-'+Math.random().toString(16).slice(2);saved.reportId=id;saveProgress();reportSession(PROFILE,{id,topic:'panettone-pandoro',date:ds,mode:'homework',completed:8,firstCorrect:checks.filter(x=>saved.checks[x.id].first).length,hinted:checks.filter(x=>saved.hints[x.id]).length,manualReview:0,targets:checks.filter(x=>!saved.checks[x.id].first).map(x=>'hw-'+x.id)}).then(ok=>{if(ok)note.textContent='8 письменных заданий проверено. Отчёт передан Дарье. Устная часть не оценивалась.'}).catch(()=>{note.textContent='8 письменных заданий проверено. Отчёт ожидает соединения.'});}
+function fillProgress(){const correct=FILL.filter(x=>saved.answers[x.id]&&norm(saved.answers[x.id])===norm(x.answer)).length;$('fill-progress').textContent=`Правильно: ${correct} из ${FILL.length}`;maybeReport();}
 function makeFill(){
  $('fill-tasks').replaceChildren(...FILL.map((x,i)=>{
  const el=document.createElement('article');el.className='task';
@@ -117,9 +121,9 @@ function makeFill(){
  const check=document.createElement('button');check.type='button';check.className='btn primary';check.textContent='Проверить';
  const hint=document.createElement('button');hint.type='button';hint.className='btn';hint.textContent='Подсказка';
  const feedback=document.createElement('div');feedback.className='feedback';feedback.setAttribute('aria-live','polite');
- const detail=document.createElement('details');const sum=document.createElement('summary');sum.textContent='Показать ответ';const answer=document.createElement('p');answer.className='answer';answer.textContent=x.full;detail.append(sum,answer);
- function checkAnswer(){const a=input.value.trim();if(!a){feedback.textContent='Сначала впиши слово.';feedback.className='feedback error';return;}saved.answers[x.id]=a;saveProgress();if(norm(a)===norm(x.answer)){feedback.textContent='Верно! Теперь прочитай целое предложение вслух.';feedback.className='feedback success';}else{feedback.textContent='Пока не совпадает. Попробуй ещё раз или открой подсказку.';feedback.className='feedback error';}fillProgress();}
- check.onclick=checkAnswer;hint.onclick=()=>{feedback.textContent='Подсказка: '+x.hint;feedback.className='feedback';};input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkAnswer();}});
+ const detail=document.createElement('details');const sum=document.createElement('summary');sum.textContent='Показать ответ';const answer=document.createElement('p');answer.className='answer';answer.textContent=x.full;detail.append(sum,answer);detail.addEventListener('toggle',()=>{if(detail.open){saved.hints[x.id]=true;saveProgress()}});
+ function checkAnswer(){const a=input.value.trim();if(!a){feedback.textContent='Сначала впиши слово.';feedback.className='feedback error';return;}saved.answers[x.id]=a;if(!saved.checks[x.id])saved.checks[x.id]={first:!priorAnswers.has(x.id)&&!saved.hints[x.id]&&norm(a)===norm(x.answer)};saveProgress();if(norm(a)===norm(x.answer)){feedback.textContent='Верно! Теперь прочитай целое предложение вслух.';feedback.className='feedback success';}else{feedback.textContent='Пока не совпадает. Попробуй ещё раз или открой подсказку.';feedback.className='feedback error';}fillProgress();}
+ check.onclick=checkAnswer;hint.onclick=()=>{saved.hints[x.id]=true;saveProgress();feedback.textContent='Подсказка: '+x.hint;feedback.className='feedback';};input.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkAnswer();}});
  input.addEventListener('input',()=>{saved.answers[x.id]=input.value;saveProgress();fillProgress();});
  buttons.append(check,hint);el.append(title,q,input,buttons,feedback,detail);return el;
  }));fillProgress();
@@ -137,6 +141,6 @@ function makeFinals(){
  const art=document.createElement('article');art.className='final-task';const num=document.createElement('div');num.className='final-num';num.textContent=String(i+1).padStart(2,'0');const cont=document.createElement('div');const p=document.createElement('p');p.textContent=x.front;const d=document.createElement('details');const s=document.createElement('summary');s.textContent='Проверить образец';const a=document.createElement('p');a.className='answer';a.textContent=x.back;d.append(s,a);cont.append(p,d);art.append(num,cont);return art;
  }));
 }
-startDeck();makeFill();makeChanges('change-tasks',CHANGES);makeChanges('bonus-tasks',BONUS);makeFinals();
+startDeck();makeFill();makeChanges('change-tasks',CHANGES);makeChanges('bonus-tasks',BONUS);makeFinals();flushOutbox(PROFILE).catch(()=>{});
 </script>
 </body></html>
