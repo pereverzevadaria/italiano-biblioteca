@@ -21,6 +21,7 @@ async function request(payload){
   if(!r.ok)throw new Error('upstream_unavailable');
   const j=await r.json();
   if(!j||typeof j.ok!=='boolean')throw new Error('bad_upstream');
+  if(j.error==='unavailable')throw new Error('upstream_unavailable');
   return j;
 }
 module.exports=async(req,res)=>{
